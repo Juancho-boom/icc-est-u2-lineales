@@ -20,19 +20,27 @@ public class StackEjemplos {
         // (a+b} - > False
         // [a+b) _ > False
 
-        String c = "()[]{}";
-        Stack s = new Stack<>();
-        for(char i = 0; i < c.length(); i++){
-            if (c == "(" || c == "[" || c == "{") {
-                s.push(c);
+        Stack<Character> s = new Stack<>();
+        String c = "{[()]}";
+        boolean v = true;
+
+        for (char ch : c.toCharArray()) {
+        if (ch == '(' || ch == '[' || ch == '{') {
+            s.push(ch);
+        } else if (ch == ')' || ch == ']' || ch == '}') {
+            if (s.isEmpty()) {
+                v = false;
+                break;
             }
-            if (c == ")" || c == "]" || c == "}") {
-                char u = (char) s.pop();
-                if (u ) {
-                    
-                }
+            char t = s.pop();
+            if ((ch == ')' && t != '(') || (ch == ']' && t != '[') || (ch == '}' && t != '{')) {
+                v = false;
+                break;
             }
         }
+    }
+
+    System.out.println(c + " -> " + (v && s.isEmpty()));
 
     }
 
