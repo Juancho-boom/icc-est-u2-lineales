@@ -20,7 +20,20 @@ public class StackEjemplos {
         // (a+b} - > False
         // [a+b) _ > False
 
-        
+        String c = "()[]{}";
+        Stack s = new Stack<>();
+        for(char i = 0; i < c.length(); i++){
+            if (c == "(" || c == "[" || c == "{") {
+                s.push(c);
+            }
+            if (c == ")" || c == "]" || c == "}") {
+                char u = (char) s.pop();
+                if (u ) {
+                    
+                }
+            }
+        }
+
     }
 
     private void runEjemplo3() {
